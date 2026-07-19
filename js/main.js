@@ -1,20 +1,19 @@
-/* Revival Fire Ministry — motion & the living ember field.
-   Signature element: canvas embers rising through the Kalahari night,
-   with a GSAP-orchestrated hero and scroll-triggered reveals. */
+/* His Place Learning Centre — motion & the drifting morning-light field.
+   Signature element: canvas light motes rising through the dawn, with a
+   GSAP-orchestrated hero and scroll-triggered reveals. */
 
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ---------------------------------------------------------------- Embers */
-  class EmberField {
+  /* ---------------------------------------------------------------- Motes */
+  class MoteField {
     constructor(canvas, { density = 1, reactive = false } = {}) {
       this.c = canvas;
       this.ctx = canvas.getContext('2d');
       this.density = density;
       this.reactive = reactive;
-      this.embers = [];
+      this.motes = [];
       this.mouse = { x: 0.5, y: 0.5, active: false };
       this.resize();
       window.addEventListener('resize', () => this.resize());
@@ -35,18 +34,18 @@
       this.w = w; this.h = h;
       const target = Math.round((w * h) / 26000 * this.density);
       this.count = Math.max(18, Math.min(target, 150));
-      this.embers = Array.from({ length: this.count }, () => this.spawn(true));
+      this.motes = Array.from({ length: this.count }, () => this.spawn(true));
     }
     spawn(initial = false) {
-      const palette = ['#2FB37A', '#E8C15A', '#0E7A52', '#8FE3BE'];
+      const palette = ['#E8C15A', '#8FE3BE', '#2FB37A', '#FFF3D6'];
       return {
         x: Math.random() * this.w,
         y: initial ? Math.random() * this.h : this.h + 10,
-        r: Math.random() * 2 + 0.6,
-        vy: -(Math.random() * 0.5 + 0.18),
-        vx: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 1.8 + 0.5,
+        vy: -(Math.random() * 0.4 + 0.14),
+        vx: (Math.random() - 0.5) * 0.25,
         life: 0,
-        max: Math.random() * 320 + 180,
+        max: Math.random() * 340 + 200,
         color: palette[(Math.random() * palette.length) | 0],
         flick: Math.random() * Math.PI * 2,
       };
@@ -55,28 +54,28 @@
       const { ctx, w, h } = this;
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < this.embers.length; i++) {
-        const e = this.embers[i];
-        e.life++;
-        e.flick += 0.08;
-        let drift = e.vx + Math.sin(e.life * 0.02) * 0.15;
+      for (let i = 0; i < this.motes.length; i++) {
+        const m = this.motes[i];
+        m.life++;
+        m.flick += 0.06;
+        let drift = m.vx + Math.sin(m.life * 0.02) * 0.12;
         if (this.reactive && this.mouse.active) {
-          drift += (this.mouse.x - e.x / w) * 0.25;
-          e.vy -= 0.0009;
+          drift += (this.mouse.x - m.x / w) * 0.2;
+          m.vy -= 0.0006;
         }
-        e.x += drift;
-        e.y += e.vy;
-        const p = e.life / e.max;
-        const alpha = Math.sin(Math.min(p, 1) * Math.PI) * (0.55 + Math.sin(e.flick) * 0.25);
-        const radius = e.r * (1 + Math.sin(e.flick) * 0.2);
+        m.x += drift;
+        m.y += m.vy;
+        const p = m.life / m.max;
+        const alpha = Math.sin(Math.min(p, 1) * Math.PI) * (0.45 + Math.sin(m.flick) * 0.2);
+        const radius = m.r * (1 + Math.sin(m.flick) * 0.15);
         ctx.beginPath();
-        ctx.fillStyle = e.color;
+        ctx.fillStyle = m.color;
         ctx.globalAlpha = Math.max(0, alpha);
-        ctx.shadowColor = e.color;
-        ctx.shadowBlur = 12;
-        ctx.arc(e.x, e.y, radius, 0, Math.PI * 2);
+        ctx.shadowColor = m.color;
+        ctx.shadowBlur = 7;
+        ctx.arc(m.x, m.y, radius, 0, Math.PI * 2);
         ctx.fill();
-        if (e.y < -10 || e.life > e.max || e.x < -20 || e.x > w + 20) this.embers[i] = this.spawn();
+        if (m.y < -10 || m.life > m.max || m.x < -20 || m.x > w + 20) this.motes[i] = this.spawn();
       }
       ctx.globalAlpha = 1;
       ctx.shadowBlur = 0;
@@ -87,19 +86,19 @@
     paintStatic() {
       const { ctx, w, h } = this;
       ctx.globalCompositeOperation = 'lighter';
-      this.embers.forEach((e) => {
-        ctx.beginPath(); ctx.fillStyle = e.color; ctx.globalAlpha = 0.4;
-        ctx.shadowColor = e.color; ctx.shadowBlur = 10;
-        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+      this.motes.forEach((m) => {
+        ctx.beginPath(); ctx.fillStyle = m.color; ctx.globalAlpha = 0.3;
+        ctx.shadowColor = m.color; ctx.shadowBlur = 6;
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
       });
       ctx.globalAlpha = 1; ctx.shadowBlur = 0;
     }
   }
 
-  const heroCanvas = document.getElementById('embers');
-  const scrCanvas = document.getElementById('embers2');
-  const heroField = heroCanvas && new EmberField(heroCanvas, { density: 1.2, reactive: true });
-  const scrField = scrCanvas && new EmberField(scrCanvas, { density: 0.7 });
+  const heroCanvas = document.getElementById('motes');
+  const scrCanvas = document.getElementById('motes2');
+  const heroField = heroCanvas && new MoteField(heroCanvas, { density: 1.1, reactive: true });
+  const scrField = scrCanvas && new MoteField(scrCanvas, { density: 0.65 });
   if (reduce) {
     heroField && heroField.paintStatic();
     scrField && scrField.paintStatic();
@@ -128,11 +127,12 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  // Ignite intro → hero
+  // Logo reveal → hero
   const intro = document.getElementById('intro');
   const tl = gsap.timeline();
-  tl.to('.intro-spark', { boxShadow: '0 0 60px 24px rgba(47,179,122,0.9)', scale: 3, duration: 0.7, ease: 'power2.out' })
-    .to('#intro', { autoAlpha: 0, duration: 0.6, ease: 'power2.inOut', onComplete: () => intro && (intro.style.display = 'none') }, '+=0.15')
+  tl.from('.intro-logo', { scale: 0.75, opacity: 0, duration: 0.7, ease: 'power2.out' })
+    .to('.intro-logo', { boxShadow: '0 0 50px 10px rgba(47,179,122,0.35)', duration: 0.6, ease: 'power2.out' }, '-=0.3')
+    .to('#intro', { autoAlpha: 0, duration: 0.6, ease: 'power2.inOut', onComplete: () => intro && (intro.style.display = 'none') }, '+=0.25')
     // Hero headline: rise + fade, line by line
     .from('.hero-title .line', { yPercent: 115, opacity: 0, duration: 1, ease: 'power4.out', stagger: 0.12 }, '-=0.3')
     .from('section:first-of-type .reveal', { y: 26, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12 }, '-=0.7');
@@ -146,7 +146,7 @@
     });
   });
 
-  // Pinned scripture: hold, drift the embers, gently scale the verse
+  // Pinned scripture: hold, drift the motes, gently scale the verse
   ScrollTrigger.create({
     trigger: '#scripture',
     start: 'top top',

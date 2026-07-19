@@ -1,5 +1,5 @@
-/* Revival Fire Ministry — custom styles atop Tailwind.
-   Concept: sacred fire in the Kalahari night. */
+/* His Place Learning Centre — custom styles atop Tailwind.
+   Concept: seedlings breaking into morning light. */
 
 :root {
   --ink: #0A130F;
@@ -34,9 +34,6 @@ body { overflow-x: hidden; }
 }
 .navlink:hover::after { width: 100%; }
 
-.ember-dot { box-shadow: 0 0 14px 2px rgba(47,179,122,0.8); animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(1.35); } }
-
 /* ---- buttons ---- */
 .cta, .cta-sm {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -62,7 +59,7 @@ body { overflow-x: hidden; }
   font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3em;
   color: rgba(232,193,90,0.9);
 }
-.eyebrow::before { content: '🔥'; font-size: .8rem; filter: grayscale(0.1); }
+.eyebrow::before { content: '🌱'; font-size: .8rem; }
 
 .statlabel { margin-top: .35rem; font-size: .8rem; color: rgba(237,245,239,0.55); line-height: 1.3; }
 
@@ -79,7 +76,7 @@ body { overflow-x: hidden; }
 }
 .card:hover { transform: translateY(-8px); border-color: rgba(232,193,90,0.35); }
 .card:hover::before { opacity: 1; }
-.card-num { font-family: 'Anton', sans-serif; font-size: 2.4rem; color: rgba(232,193,90,0.28); letter-spacing: .05em; }
+.card-num { font-family: 'Fraunces', serif; font-weight: 600; font-size: 2.4rem; color: rgba(232,193,90,0.28); letter-spacing: .05em; }
 .card:hover .card-num { color: rgba(232,193,90,0.6); transition: color .45s; }
 .card-title { margin-top: .6rem; font-size: 1.4rem; font-weight: 700; color: var(--bone); }
 .card-body { margin-top: .75rem; color: rgba(237,245,239,0.68); line-height: 1.6; }
@@ -89,22 +86,14 @@ body { overflow-x: hidden; }
 .svc:hover { padding-left: 1rem; background: linear-gradient(90deg, rgba(47,179,122,0.06), transparent); }
 .svc-name { font-size: 1.35rem; font-weight: 700; color: var(--bone); }
 .svc-sub { margin-top: .2rem; font-size: .85rem; color: rgba(237,245,239,0.5); }
-.svc-time { font-family: 'Anton', sans-serif; font-size: 2rem; letter-spacing: .04em;
+.svc-time { font-family: 'Fraunces', serif; font-weight: 600; font-size: 2rem; letter-spacing: .04em;
   background: linear-gradient(120deg, var(--gold), var(--ember)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-/* ---- ministries grid ---- */
-.min { padding: 2.5rem 1.75rem; background: var(--ink); transition: background .4s, transform .4s; }
-.min::selection { background: var(--ember); }
-.min:hover { background: linear-gradient(180deg, rgba(47,179,122,0.12), rgba(10,19,15,1)); }
-.min-title { font-size: 1.15rem; font-weight: 700; color: var(--bone); }
-.min:hover .min-title { color: var(--gold); transition: color .4s; }
-.min-body { margin-top: .6rem; font-size: .92rem; color: rgba(237,245,239,0.6); line-height: 1.55; }
 
 .footlink { transition: color .3s; }
 .footlink:hover { color: var(--gold); }
 
-/* ---- intro spark ---- */
-.intro-spark { box-shadow: 0 0 0 0 rgba(47,179,122,0.9); }
+/* ---- intro logo ---- */
+.intro-logo { box-shadow: 0 0 0 0 rgba(47,179,122,0.5); }
 
 /* ---- scroll cue ---- */
 .scroll-cue { animation: floaty 2.6s ease-in-out infinite; }
@@ -117,6 +106,6 @@ body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .hero-title .line { opacity: 1 !important; transform: none !important; }
-  .ember-dot, .scroll-cue, .intro-spark { animation: none !important; }
+  .scroll-cue, .intro-logo { animation: none !important; }
   #intro { display: none; }
 }
